@@ -1,0 +1,43 @@
+body {
+    background-color: #fdf6ec;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.navbar {
+    background-color: hwb(215 26% 36% / 0.443) !important;
+}
+
+.navbar-brand,
+.nav-link {
+    color: white !important;
+    font-weight: 600;
+}
+
+.nav-link.active {
+    text-decoration: underline;
+}
+
+h1 {
+    color: #e76f51;
+    margin-top: 30px;
+    font-weight: bold;
+}
+
+.pets-section {
+    background-color: rgb(17, 155, 144);
+    border-radius: 15px;
+    padding: 25px;
+    margin-top: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    max-width: 500px;
+}
+
+.pets-section h2 {
+    color: #7b9d2a;
+}
+
+#petList li {
+    font-size: 1.2rem;
+    padding: 6px 0;
+    color: #264653;
+}
