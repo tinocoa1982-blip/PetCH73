@@ -24,7 +24,7 @@ h1 {
 }
 
 .pets-section {
-    background-color: rgb(17, 155, 144);
+    background-color: rgb(155, 61, 17);
     border-radius: 15px;
     padding: 25px;
     margin-top: 20px;
@@ -33,7 +33,7 @@ h1 {
 }
 
 .pets-section h2 {
-    color: #7b9d2a;
+    color: #010e1b;
 }
 
 #petList li {
