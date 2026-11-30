@@ -1,27 +1,7 @@
 // 1. Pet object literals
-let pet1 = {
-    name: "Max",
-    age: 3,
-    gender: "Male",
-    service: "Grooming",
-    breed: "Golden Retriever"
-};
-
-let pet2 = {
-    name: "Pop",
-    age: 5,
-    gender: "Male",
-    service: "Bath",
-    breed: "Poodle"
-};
-
-let pet3 = {
-    name: "Rocky",
-    age: 2,
-    gender: "Male",
-    service: "Nail Trim",
-    breed: "Bulldog"
-};
+let pet1 = { name: "Max", age: 3, gender: "Male", service: "Grooming", breed: "Golden Retriever" };
+let pet2 = { name: "Pop", age: 5, gender: "Male", service: "Bath", breed: "Poodle" };
+let pet3 = { name: "Rocky", age: 2, gender: "Male", service: "Nail Trim", breed: "Bulldog" };
 
 // Object constructor
 function Pet(name, age, breed, gender, service) {
@@ -40,24 +20,73 @@ let pet6 = new Pet("Buddy", 5, "Beagle", "Male", "Ear Cleaning");
 // All pets in one array
 let pets = [pet1, pet2, pet3, pet4, pet5, pet6];
 
-// 2. Function to display each pet as a table row
-function displayRow() {
-    let petTable = document.getElementById("petTable");
-    petTable.innerHTML = "";
+// 2. Create ONE table row (with a working Delete button)
+function addRow(pet) {
+    let row = document.createElement("tr");
+    row.innerHTML = `
+        <td>${pet.name}</td>
+        <td>${pet.age}</td>
+        <td>${pet.gender}</td>
+        <td>${pet.service}</td>
+        <td>${pet.breed}</td>
+        <td><button class="btn btn-danger delete-btn">Delete</button></td>
+    `;
 
+    document.getElementById("petTable").appendChild(row);
+
+    // Delete Functionality
+    row.querySelector(".delete-btn").addEventListener("click", function(){
+        let confirmation = confirm("Are you sure you want to delete this pet?");
+        if(confirmation){
+            row.remove();
+            let index = pets.indexOf(pet);
+            if(index > -1){
+                pets.splice(index, 1);
+            }
+        }
+    });
+}
+
+// 3. Display every pet in the array
+function displayRow() {
+    document.getElementById("petTable").innerHTML = "";
     for (let i = 0; i < pets.length; i++) {
-        petTable.innerHTML += `
-            <tr>
-                <td>${pets[i].name}</td>
-                <td>${pets[i].age}</td>
-                <td>${pets[i].gender}</td>
-                <td>${pets[i].service}</td>
-                <td>${pets[i].breed}</td>
-                <td><button class="btn btn-danger">Delete</button></td>
-            </tr>
-        `;
+        addRow(pets[i]);
     }
 }
 
-// Call the function so the rows show on the page
+// 4. REGISTER PETS
+function registerPet(event){
+    // Prevent the browser from being refreshed
+    event.preventDefault();
+
+    // 1. Get the values from the input fields
+    let petName = document.getElementById("petName").value.trim();
+    let petAge = document.getElementById("petAge").value.trim();
+    let petBreed = document.getElementById("petBreed").value.trim();
+    let petGender = document.getElementById("petGender").value;
+    let petService = document.getElementById("petService").value;
+
+    // Validate the fields
+    if(petName != "" && petAge != "" && petBreed != "" && petGender != "" && petService != ""){
+
+        // 2. Create the object using the constructor
+        let newPet = new Pet(petName, petAge, petBreed, petGender, petService);
+
+        // 3. Add it to the array and the table
+        pets.push(newPet);
+        addRow(newPet);
+
+        // 4. Clear the input fields
+        document.getElementById("petForm").reset();
+
+    } else {
+        alert("All fields are required");
+    }
+}
+
+// Connect the form to the register function
+document.getElementById("petForm").addEventListener("submit", registerPet);
+
+// Show the starting pets
 displayRow();

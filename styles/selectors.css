@@ -1,0 +1,24 @@
+/* All the elements */
+* {
+    font-family: 'Courier New', Courier, monospace;
+}
+
+
+/* By HTML tag/element */
+h1 {
+    color: blueviolet;
+}
+
+body {
+    background-color: antiquewhite;
+}
+
+/* By id */
+#title {
+    font-size: 80px;
+}
+
+/* By class */
+.my-class {
+    color: rgb(245, 9, 37);
+}
