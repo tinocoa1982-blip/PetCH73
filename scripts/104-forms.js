@@ -119,25 +119,3 @@ function registerPet(event){
 // Call the function so the rows show on the page
 displayRow();
 
-<!-- Services Registration Form -->
-<form class="bg-light p-3 m-3 border rounded">
-
-    <div class="mb-3">
-        <label class="form-label">Service</label>
-        <input id="serviceName" class="form-control" type="text" placeholder="Bath">
-    </div>
-
-    <div class="mb-3">
-        <label class="form-label">Description</label>
-        <input id="serviceDescription" class="form-control" type="text" placeholder="Includes shampoo and...">
-    </div>
-
-    <div class="mb-3">
-        <label class="form-label">Price</label>
-        <input id="servicePrice" class="form-control" type="number" placeholder="34.99" step="any">
-    </div>
-
-    <div class="d-flex justify-content-end gap-3">
-        <button id="registerService" class="btn btn-primary" type="submit">Register</button>
-        <button class="btn btn-secondary" type="reset">Reset</button>
-    </div>

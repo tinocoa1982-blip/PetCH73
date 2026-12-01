@@ -1,43 +1,70 @@
+
+/* Light Mode */
+:root {
+    --background-color: #f4f4fb;
+    --surface-color: #fbfbff;
+    --text-color: #1a2744;
+    --accent-color: #008fff;
+}
+
+/* General Styling */
+* {
+    box-sizing: border-box;
+}
+
 body {
-    background-color: #fdf6ec;
-    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: var(--background-color);
+    transition: background-color 0.8s ease;
+    margin: 0;
 }
 
-.navbar {
-    background-color: hwb(215 26% 36% / 0.443) !important;
+h1, h2, p {
+    color: var(--text-color);
 }
 
-.navbar-brand,
-.nav-link {
-    color: white !important;
-    font-weight: 600;
+section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
 }
 
-.nav-link.active {
-    text-decoration: underline;
+.center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
 }
 
-h1 {
-    color: #e76f51;
-    margin-top: 30px;
-    font-weight: bold;
+.image-container {
+    width: 20%;
 }
 
-.pets-section {
-    background-color: rgb(155, 61, 17);
-    border-radius: 15px;
-    padding: 25px;
-    margin-top: 20px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    max-width: 500px;
+.image-container img {
+    width: 100%;
+    border-radius: 100%;
 }
 
-.pets-section h2 {
-    color: #010e1b;
+.description-container {
+    padding: 10px 30px;
+    background-color: var(--surface-color);
+    transition: background-color 0.8s ease;
 }
 
-#petList li {
-    font-size: 1.2rem;
-    padding: 6px 0;
-    color: #264653;
+button, a {
+    background-color: var(--surface-color);
+    color: var(--accent-color);
+    padding: 10px 15px;
+    text-decoration: none;
+    cursor: pointer;
+    border-radius: 5px;
+    border: solid 1px var(--accent-color);
+}
+
+/* DARK MODE */
+body.dark-mode {
+    --background-color: #1a2744;
+    --surface-color: #23345a;
+    --text-color: #f4f4fb;
+    --accent-color: #38aaff;
 }

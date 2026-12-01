@@ -1,10 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="light"> <!-- CHANGED -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
     <title>Services</title>
+
+    <!-- NEW: dark mode transition -->
+    <style>
+        body, .navbar, form, h1, label {
+            transition: background-color 0.8s ease, color 0.8s ease;
+        }
+    </style>
 </head>
 <body>
     <nav class="navbar navbar-expand-lg bg-body-tertiary">
@@ -27,13 +34,17 @@
                     </li>
                 </ul>
             </div>
+
+            <!-- NEW: Change Mode Button -->
+            <button id="changeModeBtn" class="btn btn-outline-secondary ms-auto" type="button">🌙</button>
         </div>
     </nav>
 
     <h1 class="m-3">Services</h1>
 
     <!-- Services Registration Form -->
-    <form class="bg-light p-3 m-3 border rounded">
+    <!-- CHANGED: bg-light → bg-body-tertiary so the form follows the theme -->
+    <form class="bg-body-tertiary p-3 m-3 border rounded">
 
         <div class="mb-3">
             <label class="form-label">Service</label>
@@ -61,8 +72,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
 
     <!-- jQuery Connection -->
-    <script src="https://code.jquery.com/jquery-4.1.0.js" integrity="sha256-P4IlcYIfOn3YB0zga4ZJhrt/OdwjOrKSQsdxQykVcM4=" crossorigin="anonymous"></script>
-
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <!-- Your Own Script -->
     <script src="./scripts/services.js"></script>
 </body>
