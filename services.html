@@ -1,79 +1,101 @@
 <!DOCTYPE html>
-<html lang="en" data-bs-theme="light"> <!-- CHANGED -->
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
     <title>Services</title>
 
-    <!-- NEW: dark mode transition -->
     <style>
-        body, .navbar, form, h1, label {
-            transition: background-color 0.8s ease, color 0.8s ease;
+        body {
+            background: linear-gradient(to bottom, #d6f0ff, #d8f5d8); /* light blue to light green */
+            min-height: 100vh;
         }
+        .navbar { background-color: #3a9d5d; }
+        h1 { color: #2b7a47; }
+        .price { color: #2b7a47; font-weight: bold; }
+        .highlight { background-color: #d8f5d8; }
     </style>
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg bg-body-tertiary">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="index.html">Pet Salon</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="Final.html">🐾 Pet Salon</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav">
-                    <li class="nav-item">
-                        <a class="nav-link" href="index.html">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="services.html">Services</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="registration.html">Registration</a>
-                    </li>
-                </ul>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <div class="navbar-nav">
+                    <a class="nav-link" href="Final.html">About Us</a>
+                    <a class="nav-link active" href="services.html">Services</a>
+                    <a class="nav-link" href="registration.html">Registration</a>
+                </div>
             </div>
-
-            <!-- NEW: Change Mode Button -->
-            <button id="changeModeBtn" class="btn btn-outline-secondary ms-auto" type="button">🌙</button>
         </div>
     </nav>
 
-    <h1 class="m-3">Services</h1>
+    <div class="container my-5" style="max-width: 700px;">
 
-    <!-- Services Registration Form -->
-    <!-- CHANGED: bg-light → bg-body-tertiary so the form follows the theme -->
-    <form class="bg-body-tertiary p-3 m-3 border rounded">
+        <h1 class="text-center mb-4">Our Services</h1>
 
-        <div class="mb-3">
-            <label class="form-label">Service</label>
-            <input id="serviceName" class="form-control" type="text" placeholder="Bath Basic">
-        </div>
+        <!-- Services List -->
+        <ul class="list-group shadow-sm">
+            <li class="list-group-item service d-flex justify-content-between align-items-center p-3">
+                <div>
+                    <strong>Bath</strong><br>
+                    <small class="text-muted">Shampoo, towel dry and brush out</small>
+                </div>
+                <span class="price">$25</span>
+            </li>
+            <li class="list-group-item service d-flex justify-content-between align-items-center p-3">
+                <div>
+                    <strong>Nail Trim</strong><br>
+                    <small class="text-muted">Clip and file nails</small>
+                </div>
+                <span class="price">$15</span>
+            </li>
+            <li class="list-group-item service d-flex justify-content-between align-items-center p-3">
+                <div>
+                    <strong>Ear Cleaning</strong><br>
+                    <small class="text-muted">Gentle cleaning to keep ears healthy</small>
+                </div>
+                <span class="price">$10</span>
+            </li>
+            <li class="list-group-item service d-flex justify-content-between align-items-center p-3">
+                <div>
+                    <strong>Teeth Brushing</strong><br>
+                    <small class="text-muted">Fresh breath and cleaner teeth</small>
+                </div>
+                <span class="price">$12</span>
+            </li>
+            <li class="list-group-item service d-flex justify-content-between align-items-center p-3">
+                <div>
+                    <strong>Full Grooming</strong><br>
+                    <small class="text-muted">Bath, haircut, nail trim and ear cleaning</small>
+                </div>
+                <span class="price">$55</span>
+            </li>
+        </ul>
 
-        <div class="mb-3">
-            <label class="form-label">Description</label>
-            <input id="serviceDescription" class="form-control" type="text" placeholder="Includes shampoo & towel dry">
-        </div>
-
-        <div class="mb-3">
-            <label class="form-label">Price</label>
-            <input id="servicePrice" class="form-control" type="number" placeholder="10.00" step="any">
-        </div>
-
-        <div class="d-flex justify-content-end gap-3">
-            <button id="registerService" class="btn btn-primary" type="submit">Register</button>
-            <button class="btn btn-secondary" type="reset">Cancel</button>
-        </div>
-
-    </form>
+    </div>
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
-
-    <!-- jQuery Connection -->
+    <!-- jQuery -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <!-- Your Own Script -->
-    <script src="./scripts/services.js"></script>
+    <script>
+        $(function () {
+            // Highlight a service when the mouse is over it
+            $(".service").hover(
+                function () { $(this).addClass("highlight"); },
+                function () { $(this).removeClass("highlight"); }
+            );
+        });
+    </script>
+
 </body>
-</html>
+</html

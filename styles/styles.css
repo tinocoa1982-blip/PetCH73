@@ -1,70 +1,102 @@
-
-/* Light Mode */
+/* ===== Pet Salon shared theme ===== */
 :root {
-    --background-color: #f4f4fb;
-    --surface-color: #fbfbff;
-    --text-color: #1a2744;
-    --accent-color: #008fff;
+    --salon-bg: #fdf3ea;        /* soft peach page background */
+    --salon-primary: #e07b62;   /* coral headings / navbar */
+    --salon-primary-dark: #c9644c;
+    --salon-card: #ffffff;
+    --salon-text: #3a3a3a;
 }
 
-/* General Styling */
-* {
-    box-sizing: border-box;
+/* Dark mode colors (used by the 🌙 button) */
+[data-bs-theme="dark"] {
+    --salon-bg: #1f1b19;
+    --salon-primary: #e8907a;
+    --salon-primary-dark: #d97c66;
+    --salon-card: #2b2523;
+    --salon-text: #f1e9e4;
 }
 
 body {
-    background-color: var(--background-color);
-    transition: background-color 0.8s ease;
-    margin: 0;
+    background-color: var(--salon-bg);
+    color: var(--salon-text);
+    transition: background-color 0.8s ease, color 0.8s ease;
 }
 
-h1, h2, p {
-    color: var(--text-color);
+/* ----- Navbar ----- */
+.salon-navbar {
+    background-color: var(--salon-primary) !important;
 }
 
-section {
-    min-height: 100vh;
+.salon-navbar .navbar-brand,
+.salon-navbar .nav-link {
+    color: #ffffff !important;
+}
+
+.salon-navbar .nav-link {
+    opacity: 0.85;
+    border-radius: 6px;
+    padding: 6px 12px !important;
+}
+
+.salon-navbar .nav-link:hover,
+.salon-navbar .nav-link.active {
+    opacity: 1;
+    background-color: var(--salon-primary-dark);
+}
+
+/* ----- Headings ----- */
+h1 {
+    color: var(--salon-primary);
+    font-weight: 700;
+}
+
+/* ----- Forms / cards ----- */
+.salon-card {
+    background-color: var(--salon-card);
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.btn-primary {
+    background-color: var(--salon-primary);
+    border-color: var(--salon-primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--salon-primary-dark);
+    border-color: var(--salon-primary-dark);
+}
+
+/* ----- About Us puppy icons ----- */
+.puppy-icons {
     display: flex;
-    flex-direction: column;
-    justify-content: space-evenly;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin: 30px 0 20px;
 }
 
-.center {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
+.puppy-icon {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid var(--salon-primary);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
 }
 
-.image-container {
-    width: 20%;
+.puppy-label {
+    margin-top: 8px;
+    font-weight: 600;
+    color: var(--salon-primary);
 }
 
-.image-container img {
-    width: 100%;
-    border-radius: 100%;
-}
-
-.description-container {
-    padding: 10px 30px;
-    background-color: var(--surface-color);
-    transition: background-color 0.8s ease;
-}
-
-button, a {
-    background-color: var(--surface-color);
-    color: var(--accent-color);
-    padding: 10px 15px;
-    text-decoration: none;
-    cursor: pointer;
-    border-radius: 5px;
-    border: solid 1px var(--accent-color);
-}
-
-/* DARK MODE */
-body.dark-mode {
-    --background-color: #1a2744;
-    --surface-color: #23345a;
-    --text-color: #f4f4fb;
-    --accent-color: #38aaff;
+.puppy {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #3a9d5d;
+    display: none;
 }
